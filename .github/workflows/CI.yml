@@ -7,17 +7,9 @@ permissions:
   contents: read
 
 on:
-  push:
-    branches:
-      - main
-    tags-ignore:
-      - '**'
-    paths-ignore:
-      - '**/*.md'
-      - LICENSE
-      - '**/*.gitignore'
-      - .editorconfig
+  # Not on pushes to main: they never run a heavy build. release.yml builds what it publishes.
   pull_request: null
+  workflow_dispatch: null
 
 jobs:
   build:
